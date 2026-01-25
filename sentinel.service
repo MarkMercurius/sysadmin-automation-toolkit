@@ -1,0 +1,27 @@
+[Unit]
+Description=Linux Server Sentinel Monitor (Python)
+After=network.target
+
+[Service]
+# Service type
+Type=simple
+
+# Run as a specific user for security (avoid running as root)
+User=mark
+
+# Working Directory
+WorkingDirectory=/home/mark/Code/sysadmin-automation-toolkit
+
+# Execution command (Full path to venv Python + Full path to script)
+ExecStart=/home/mark/Code/sysadmin-automation-toolkit/venv/bin/python3 /home/mark/Code/sysadmin-automation-toolkit/monitor.py
+
+# Restart policy: always restart if the service crashes
+Restart=always
+RestartSec=10
+
+# Log output to system journal (viewable via journalctl)
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
